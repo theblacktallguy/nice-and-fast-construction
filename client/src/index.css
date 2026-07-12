@@ -1,0 +1,265 @@
+/* ============================================================
+ * Nice And Fast Construction Inc. — Brooklyn Craftsman Theme
+ * Dark charcoal base, amber/gold accents, Oswald + Source Sans 3
+ * ============================================================ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.12 0.005 60);
+  --foreground: oklch(0.97 0.005 80);
+  --card: oklch(0.16 0.005 60);
+  --card-foreground: oklch(0.97 0.005 80);
+  --popover: oklch(0.16 0.005 60);
+  --popover-foreground: oklch(0.97 0.005 80);
+  --primary: oklch(0.75 0.18 75);
+  --primary-foreground: oklch(0.12 0.005 60);
+  --secondary: oklch(0.20 0.005 60);
+  --secondary-foreground: oklch(0.85 0.005 80);
+  --muted: oklch(0.22 0.005 60);
+  --muted-foreground: oklch(0.65 0.01 80);
+  --accent: oklch(0.75 0.18 75);
+  --accent-foreground: oklch(0.12 0.005 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.28 0.005 60);
+  --input: oklch(0.22 0.005 60);
+  --ring: oklch(0.75 0.18 75);
+  /* Brand colors */
+  --brand-amber: oklch(0.75 0.18 75);
+  --brand-orange: oklch(0.65 0.22 50);
+  --brand-charcoal: oklch(0.12 0.005 60);
+  --brand-dark: oklch(0.09 0.005 60);
+  --brand-surface: oklch(0.16 0.005 60);
+  --brand-surface-2: oklch(0.20 0.005 60);
+  --brand-gray: oklch(0.35 0.005 60);
+  --brand-light-text: oklch(0.97 0.005 80);
+  --brand-muted-text: oklch(0.65 0.01 80);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Brand utility classes */
+  .font-display {
+    font-family: 'Oswald', sans-serif;
+  }
+  .font-body {
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .text-amber {
+    color: var(--brand-amber);
+  }
+  .bg-brand-dark {
+    background-color: var(--brand-dark);
+  }
+  .bg-brand-surface {
+    background-color: var(--brand-surface);
+  }
+  .bg-brand-surface-2 {
+    background-color: var(--brand-surface-2);
+  }
+  .bg-brand-amber {
+    background-color: var(--brand-amber);
+  }
+  .border-brand-amber {
+    border-color: var(--brand-amber);
+  }
+  .section-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brand-amber);
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--brand-amber);
+    color: oklch(0.12 0.005 60);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border-radius: 0.125rem;
+    border: none;
+    transition: all 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    background-color: oklch(0.82 0.18 75);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px oklch(0.75 0.18 75 / 0.35);
+  }
+  .btn-primary:active {
+    transform: scale(0.97) translateY(0);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: oklch(0.97 0.005 80);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border-radius: 0.125rem;
+    border: 2px solid oklch(0.97 0.005 80);
+    transition: all 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover {
+    background-color: oklch(0.97 0.005 80 / 0.1);
+    transform: translateY(-1px);
+  }
+  .btn-secondary:active {
+    transform: scale(0.97);
+  }
+  .card-service {
+    background-color: var(--brand-surface);
+    border: 1px solid oklch(0.28 0.005 60);
+    border-radius: 0.25rem;
+    padding: 2rem;
+    transition: all 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .card-service:hover {
+    border-color: var(--brand-amber);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px oklch(0 0 0 / 0.4);
+  }
+
+  /* Diagonal section divider */
+  .diagonal-top {
+    clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+    margin-top: -4rem;
+    padding-top: 7rem;
+  }
+  .diagonal-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+    padding-bottom: 7rem;
+    margin-bottom: -4rem;
+  }
+  .amber-rule {
+    width: 3rem;
+    height: 3px;
+    background-color: var(--brand-amber);
+    display: block;
+  }
+  .amber-rule-long {
+    width: 100%;
+    max-width: 6rem;
+    height: 2px;
+    background-color: var(--brand-amber);
+    display: block;
+  }
+  .section-offset-left {
+    padding-left: max(1rem, calc((100vw - 1280px) / 2 + 2rem));
+  }
+
+  /* Scroll animations */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
